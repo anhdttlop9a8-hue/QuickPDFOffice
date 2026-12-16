@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tuananh.quickpdf.ui.LiveBackdropFrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/viewerBackdropHost"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_deep">
+
+    <!-- Full-Screen Reader Canvas -->
+    <FrameLayout
+        android:id="@+id/viewerCanvas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <!-- Pinch-to-Zoom Native PDF Reader -->
+        <com.tuananh.quickpdf.ui.ZoomablePdfContainer
+            android:id="@+id/pdfZoomContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFullPdf"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="96dp"
+                android:paddingHorizontal="10dp"
+                android:paddingBottom="90dp" />
+        </com.tuananh.quickpdf.ui.ZoomablePdfContainer>
+
+        <!-- Full-Screen Daylight Office & Translated Reader -->
+        <WebView
+            android:id="@+id/wvFullOffice"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Floating iOS 26 Liquid Glass Top Bar -->
+    <com.tuananh.quickpdf.ui.LiquidGlassLayout
+        android:id="@+id/topGlassBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_marginHorizontal="14dp"
+        android:layout_marginTop="38dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="8dp">
+
+        <ImageView
+            android:id="@+id/btnViewerBack"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:contentDescription="Quay lại"
+            android:padding="6dp"
+            android:src="@drawable/ic_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvViewerTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="middle"
+                android:singleLine="true"
+                android:text="Tài liệu"
+                android:textColor="@color/text_primary"
+                android:textSize="14.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvViewerBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PDF"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnViewerTranslate"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:background="@drawable/glass_pill_active"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="Dịch EN→VI"
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/btnViewerShare"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:contentDescription="Chia sẻ"
+            android:padding="7dp"
+            android:src="@drawable/ic_share" />
+    </com.tuananh.quickpdf.ui.LiquidGlassLayout>
+
+    <!-- Floating Bottom Liquid Glass Status / Export Bar -->
+    <com.tuananh.quickpdf.ui.LiquidGlassLayout
+        android:id="@+id/bottomGlassPill"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            android:id="@+id/tvPageCounter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đang mở..."
+            android:textColor="@color/text_primary"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnToggleBilingual"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/glass_pill"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="Song ngữ"
+            android:textColor="@color/ios_blue"
+            android:textSize="11.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btnSaveTranslatedPdf"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/glass_pill_active"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="Lưu PDF dịch"
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </com.tuananh.quickpdf.ui.LiquidGlassLayout>
+
+    <!-- Blurred Loading Overlay -->
+    <FrameLayout
+        android:id="@+id/viewerLoadingOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66EEF2F7"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <com.tuananh.quickpdf.ui.LiquidGlassLayout
+            android:layout_width="270dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="22dp">
+
+            <ProgressBar
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:indeterminateTint="@color/ios_blue" />
+
+            <TextView
+                android:id="@+id/tvViewerLoading"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="Đang mở tài liệu..."
+                android:textColor="@color/text_primary"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+        </com.tuananh.quickpdf.ui.LiquidGlassLayout>
+    </FrameLayout>
+</com.tuananh.quickpdf.ui.LiveBackdropFrameLayout>

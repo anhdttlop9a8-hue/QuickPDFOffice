@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">QuickPDF Office</string>
+    <string name="app_tagline">Liquid Glass Office Suite • PDF • Word • Excel • PowerPoint</string>
+    <string name="author_name">Tuấn Anh</string>
+    <string name="author_phone">0355824060</string>
+    <string name="author_email">anhdtt.lop9a8@gmail.com</string>
+    <string name="copyright_notice">© 2026 Tuấn Anh. Bảo lưu mọi quyền.</string>
+</resources>

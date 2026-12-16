@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.tuananh.quickpdf.ui.LiquidGlassLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/ivThumb"
+        android:layout_width="60dp"
+        android:layout_height="80dp"
+        android:background="@drawable/glass_input"
+        android:contentDescription="Trang"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvPageTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Trang 1"
+            android:textColor="@color/text_primary"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPageMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Lọc: Gốc"
+            android:textColor="@color/accent_cyan"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnRotate"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:background="@drawable/glass_pill"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Xoay"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnFilter"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/glass_pill"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Lọc"
+                android:textColor="@color/text_primary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnCrop"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/glass_pill"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Cắt 4 góc"
+                android:textColor="@color/accent_cyan"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/btnRemove"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/glass_pill"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Xóa"
+                android:textColor="@color/accent_rose"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</com.tuananh.quickpdf.ui.LiquidGlassLayout>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Soft luminous glass halo -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M54,18 C73.88,18 90,34.12 90,54 C90,73.88 73.88,90 54,90 C34.12,90 18,73.88 18,54 C18,34.12 34.12,18 54,18 Z" />
+
+    <!-- Translucent Liquid Glass Document Sheet -->
+    <path
+        android:fillColor="#EBFFFFFF"
+        android:pathData="M34,25 L62,25 L75,38 L75,78 C75,81.31 72.31,84 69,84 L34,84 C30.69,84 28,81.31 28,78 L28,31 C28,27.69 30.69,25 34,25 Z" />
+
+    <!-- Folded glass corner -->
+    <path
+        android:fillColor="#B3BAE6FD"
+        android:pathData="M62,25 L62,35 C62,36.66 63.34,38 65,38 L75,38 Z" />
+
+    <!-- Specular top edge sheen -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M34,25 L62,25 L62,28 L34,28 C31.79,28 30,29.79 30,32 L30,29 C30,26.79 31.79,25 34,25 Z" />
+
+    <!-- Accent ribbon badge (PDF / Office prism) -->
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M24,49 L64,49 C66.76,49 69,51.24 69,54 L69,62 C69,64.76 66.76,67 64,67 L24,67 C21.24,67 19,64.76 19,62 L19,54 C19,51.24 21.24,49 24,49 Z" />
+
+    <!-- Clean geometric document lines -->
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M35,36 L55,36 C56.1,36 57,36.9 57,38 C57,39.1 56.1,40 55,40 L35,40 C33.9,40 33,39.1 33,38 C33,36.9 33.9,36 35,36 Z" />
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M35,73 L64,73 C65.1,73 66,73.9 66,75 C66,76.1 65.1,77 64,77 L35,77 C33.9,77 33,76.1 33,75 C33,73.9 33.9,73 35,73 Z" />
+
+    <!-- Stylized lightning / quick bolt inside ribbon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,53 L39,53 C41.2,53 42.5,54.2 42.5,56.2 C42.5,58.2 41.2,59.4 39,59.4 L34.2,59.4 L34.2,63 L31,63 Z M34.2,55.5 L34.2,57.1 L38.2,57.1 C39,57.1 39.4,56.7 39.4,56.3 C39.4,55.9 39,55.5 38.2,55.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45,53 L51,53 C54.5,53 56.8,55.1 56.8,58 C56.8,60.9 54.5,63 51,63 L45,63 Z M48.2,55.5 L48.2,60.5 L50.8,60.5 C52.6,60.5 53.6,59.5 53.6,58 C53.6,56.5 52.6,55.5 50.8,55.5 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M62.5,52.5 L58.5,58.5 L61.5,58.5 L60,63.5 L65,57 L62,57 Z" />
+</vector>
