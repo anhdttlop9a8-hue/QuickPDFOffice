@@ -77,6 +77,23 @@
             android:exported="false"
             android:theme="@style/Theme.QuickPDFOffice" />
 
+        <activity
+            android:name=".AudioToDocxActivity"
+            android:exported="true"
+            android:label="Ghi âm / MP4 → DOCX"
+            android:theme="@style/Theme.QuickPDFOffice"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="video/mp4" />
+                <data android:mimeType="video/quicktime" />
+                <data android:mimeType="video/x-matroska" />
+            </intent-filter>
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

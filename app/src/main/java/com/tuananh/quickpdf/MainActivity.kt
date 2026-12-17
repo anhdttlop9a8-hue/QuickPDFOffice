@@ -338,6 +338,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Tab 3: Office Toolkit
+        binding.toolAudioToDocx.setOnClickListener {
+            startActivity(Intent(this, AudioToDocxActivity::class.java))
+        }
         binding.toolTranslateDoc.setOnClickListener {
             translateAnyDocLauncher.launch(DOCUMENT_MIME_TYPES)
         }
@@ -404,6 +407,7 @@ class MainActivity : AppCompatActivity() {
             binding.btnHeaderOpen, binding.btnOpenAnyDoc,
             binding.btnPickPhotos, binding.btnScanCamera,
             binding.btnExportPdf, binding.btnClearPages,
+            binding.toolAudioToDocx,
             binding.btnContactPhone, binding.btnContactZalo, binding.btnContactEmail,
             binding.btnShowTerms, binding.btnShowPrivacy
         ).forEach { SpringTouch.attach(it) }

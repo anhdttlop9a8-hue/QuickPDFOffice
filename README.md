@@ -2,19 +2,19 @@
   <img src="store_assets/feature_graphic_1024x500.png" alt="QuickPDF Office Banner" width="100%"/>
 </p>
 
-<h1 align="center">QuickPDF Office v3.0.0</h1>
+<h1 align="center">QuickPDF Office v3.1.0</h1>
 
 <p align="center">
-  <b>Bộ công cụ văn phòng & xử lý PDF chuẩn iOS 26 Liquid Glass dành cho Android</b><br/>
-  Đọc PDF • Word • Excel • PowerPoint • Dịch Anh → Việt • PDF → PPTX • Scan 4 góc • Ký tên • OCR
+  <b>Bộ công cụ văn phòng, chuyển giọng nói AI &amp; xử lý PDF chuẩn iOS 26 Liquid Glass dành cho Android</b><br/>
+  Đọc PDF • Word • Excel • PowerPoint • Ghi âm/MP4 → DOCX • Dịch Anh → Việt • PDF → PPTX • Scan 4 góc • Ký tên • OCR
 </p>
 
 <p align="center">
-  <a href="https://github.com/anhdttlop9a8-hue/QuickPDFOffice/releases/latest/download/QuickPDF-Office-v3.0.0.apk">
+  <a href="https://github.com/anhdttlop9a8-hue/QuickPDFOffice/releases/latest/download/app-release.apk">
     <b>⬇️ Tải APK cài trực tiếp (Android 8.0+)</b>
   </a>
   &nbsp;•&nbsp;
-  <a href="https://github.com/anhdttlop9a8-hue/QuickPDFOffice/releases/latest/download/QuickPDF-Office-v3.0.0.aab">
+  <a href="https://github.com/anhdttlop9a8-hue/QuickPDFOffice/releases/latest/download/app-release.aab">
     <b>📦 Tải AAB (Google Play Bundle)</b>
   </a>
   &nbsp;•&nbsp;
@@ -43,6 +43,11 @@
    - **Ký tên tay (`SignaturePadView`) & Đóng dấu Watermark**.
    - **Khóa mật khẩu PDF** chuẩn mã hóa **RC4-128**.
    - **OCR ngoại tuyến** trích xuất văn bản từ Ảnh hoặc PDF để sao chép/chia sẻ.
+6. **Chuyển Ghi âm & Video MP4 → Văn bản / Word (`.docx`) độ chính xác cao (`AudioToDocxActivity` + `whisper.cpp`)**
+   - Hỗ trợ mọi định dạng ghi âm & video: `MP4`, `MKV`, `MOV`, `WebM`, `M4A`, `MP3`, `WAV`, `AAC`, `OGG`, `FLAC` qua `MediaExtractor` + `MediaCodec` (chuẩn hóa 16 kHz mono PCM).
+   - **Offline 100% miễn phí trên máy:** lõi native ARM64 `whisper.cpp v1.7.4` (`libwhisper_jni.so`, FP16 NEON, 16 KB ELF page-aligned) với **Beam Search x5**, tải 1 chạm mô hình GGML (`Small Q5_1 ~181MB` khuyên dùng tiếng Việt, `Base`, `Medium Q5_0`).
+   - **Cloud Turbo tùy chọn:** hỗ trợ API Key **Groq Whisper Large-v3-Turbo** hoặc **OpenAI Whisper-1**, tự cắt thông minh file dài tại khoảng lặng.
+   - Xuất trực tiếp **Microsoft Word (`.docx`)** chuẩn tiếng Việt Unicode (có tùy chọn gắn mốc giờ `[MM:SS → MM:SS]`), **`.txt`**, phụ đề **`.srt`**, sao chép & chia sẻ.
 
 ---
 
@@ -62,7 +67,12 @@ QuickPDFOffice/
 │   ├── java/com/tuananh/quickpdf/
 │   │   ├── MainActivity.kt                  # Thư viện tài liệu, Tạo PDF/Scan, Bento Menu
 │   │   ├── DocumentViewerActivity.kt        # Trình đọc toàn màn hình + Dịch EN→VI
+│   │   ├── AudioToDocxActivity.kt           # Chuyển Ghi âm / MP4 → Văn bản & DOCX
 │   │   ├── engine/
+│   │   │   ├── WhisperNative.kt             # Cầu nối JNI whisper.cpp ARM64
+│   │   │   ├── AudioDecoder.kt              # MediaExtractor + MediaCodec -> 16kHz PCM
+│   │   │   ├── AudioTranscriber.kt          # Whisper Offline + Cloud Turbo + Model DL
+│   │   │   ├── DocxWriter.kt                # Trình xuất .DOCX (OOXML), .SRT, .TXT
 │   │   │   ├── PdfWriter.kt                 # Trình ghi %PDF-1.5 thuần (DCTDecode + Encrypt)
 │   │   │   ├── PdfCrypto.kt                 # Mã hóa PDF RC4-128 (/V 2 /R 3)
 │   │   │   ├── PdfToolkit.kt                # Gộp, tách, nén, ký, watermark, PDF→Ảnh

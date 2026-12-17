@@ -378,6 +378,65 @@
                 android:orientation="vertical"
                 android:paddingBottom="116dp">
 
+                <!-- Featured Wide Top Card: High-Accuracy Audio / MP4 -> Text & DOCX -->
+                <com.tuananh.quickpdf.ui.LiquidGlassLayout
+                    android:id="@+id/toolAudioToDocx"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:background="@drawable/icon_badge_violet">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Ghi âm sang DOCX"
+                            android:src="@drawable/ic_tool_audio"
+                            android:tint="@color/accent_violet" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Ghi âm / MP4 → Văn bản &amp; DOCX"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:text="Whisper AI độ chính xác cao • Xuất .DOCX, .TXT, .SRT"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="Mở"
+                        android:src="@drawable/ic_chevron" />
+                </com.tuananh.quickpdf.ui.LiquidGlassLayout>
+
                 <!-- Row 0: Translate EN->VI & PDF->PPTX -->
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -878,7 +937,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Phiên bản 3.0 • © 2026 Tuấn Anh"
+                        android:text="Phiên bản 3.1 • © 2026 Tuấn Anh"
                         android:textColor="@color/text_secondary"
                         android:textSize="12.5sp" />
                 </com.tuananh.quickpdf.ui.LiquidGlassLayout>

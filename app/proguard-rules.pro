@@ -6,5 +6,7 @@
 -dontwarn com.google.mlkit.**
 -dontwarn com.google.android.gms.**
 
-# Keep native models if any
+# Keep native models & Whisper JNI bridge
 -keep class com.tuananh.quickpdf.model.** { *; }
+-keep class com.tuananh.quickpdf.engine.WhisperNative { *; }
+-keep interface com.tuananh.quickpdf.engine.WhisperNative$ProgressCallback { *; }

@@ -13,15 +13,33 @@ val keystoreProps = Properties().apply {
 android {
     namespace = "com.tuananh.quickpdf"
     compileSdk = 35
+    ndkVersion = "27.2.12479018"
 
     defaultConfig {
         applicationId = "com.tuananh.quickpdf"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "3.0.0"
+        versionCode = 3
+        versionName = "3.1.0"
 
         vectorDrawables.useSupportLibrary = true
+
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
+
+        externalNativeBuild {
+            cmake {
+                arguments += listOf("-DANDROID_STL=c++_static")
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     signingConfigs {
